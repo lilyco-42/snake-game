@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>贪吃蛇 · Snake</title>
+  <meta name="description" content="一个纯前端、零依赖的经典贪吃蛇小游戏，支持键盘与触屏操作。">
+  <meta name="theme-color" content="#050a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1324'/%3E%3Cpath d='M22 66c0-14 12-14 12-28s14-14 24-14 22 0 22 14-10 14-22 14-14 0-14 14' fill='none' stroke='%2334d399' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='68' cy='38' r='4' fill='%230b1324'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div class="brand" aria-label="贪吃蛇">🐍 <em>贪吃蛇</em></div>
+      <div class="stats">
+        <div class="stat"><span class="label">得分</span><strong id="score">0</strong></div>
+        <div class="stat"><span class="label">最高</span><strong id="best">0</strong></div>
+        <div class="stat"><span class="label">等级</span><strong id="level">1</strong></div>
+      </div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="声音开关" aria-pressed="true" title="关闭声音">🔊</button>
+    </header>
+
+    <section class="board-wrap">
+      <canvas id="board" width="560" height="560" role="img" aria-label="贪吃蛇游戏画面"></canvas>
+      <div class="overlay" id="overlay" data-phase="ready">
+        <h1 id="overlayTitle">贪吃蛇</h1>
+        <p id="overlayText">吃掉果实，别撞墙，也别咬到自己。</p>
+        <button id="overlayBtn" class="btn" type="button">开始游戏</button>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="dpad" aria-label="方向控制">
+        <button type="button" tabindex="-1" data-dir="up" class="dpad-up" aria-label="上">▲</button>
+        <button type="button" tabindex="-1" data-dir="left" class="dpad-left" aria-label="左">◀</button>
+        <button type="button" tabindex="-1" data-dir="down" class="dpad-down" aria-label="下">▼</button>
+        <button type="button" tabindex="-1" data-dir="right" class="dpad-right" aria-label="右">▶</button>
+      </div>
+      <p class="hint">
+        方向键 / WASD 移动 · <kbd>空格</kbd> 开始 / 暂停 · <kbd>R</kbd> 重开 · 触屏可滑动
+      </p>
+    </footer>
+  </main>
+
+  <script src="src/snake.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
